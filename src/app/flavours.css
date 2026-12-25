@@ -1,0 +1,339 @@
+/* Shared navigation and the flavour preview gallery */
+.selector[open] {
+  padding: clamp(18px, 3vw, 64px);
+  gap: 3vh;
+}
+.selector h2 {
+  font-size: clamp(32px, 4vw, 74px);
+}
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(120px, 1fr));
+  min-height: 380px;
+}
+.worlds button {
+  border-radius: 4px;
+  padding: clamp(14px, 1.4vw, 32px);
+  font-family: "Manrope Variable", Arial, sans-serif;
+}
+.worlds button:before {
+  background:
+    linear-gradient(90deg, #03050dd9, transparent),
+    linear-gradient(transparent 44%, #050611c9);
+}
+.worlds button[aria-pressed="true"] {
+  outline-offset: -3px;
+}
+.worlds button b {
+  font-size: clamp(18px, 1.7vw, 34px);
+  font-weight: 680;
+}
+.worlds button p {
+  font-size: clamp(12px, 1vw, 17px);
+  margin: 2px 0 0;
+  color: white;
+  line-height: 1.4;
+}
+.worlds button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.worlds button:is(:hover, :focus-visible) span {
+  transform: scale(1.14);
+}
+.worlds button:is(:hover, :focus-visible) b {
+  translate: 6px;
+  transition: translate 0.4s;
+}
+.worlds [data-flavour="arcane"] b {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.worlds [data-flavour="neon"] b {
+  font-family: "Chakra Petch", sans-serif;
+  text-transform: uppercase;
+}
+.chapters {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .chapters {
+    display: flex;
+    position: absolute;
+    left: var(--edge);
+    bottom: 4vh;
+    gap: 8px;
+    isolation: isolate;
+  }
+  .meter {
+    position: absolute;
+    height: 2px;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    background: var(--accent);
+    transform-origin: left;
+  }
+  .ready .stage h2 {
+    font-size: clamp(32px, 3.9vw, 86px);
+    line-height: 1.11;
+  }
+  .ready .stage article {
+    transform-origin: 0 50%;
+  }
+  .ready .stage canvas {
+    touch-action: pan-y;
+  }
+}
+.section-title {
+  margin-bottom: clamp(48px, 6vw, 120px);
+}
+.section-title small {
+  margin-bottom: 20px;
+}
+/* Interface materials */
+[data-world="neon"] {
+  --accent: #54fff2;
+  --paper: #090416;
+}
+[data-world="neon"] h1 {
+  text-shadow:
+    0.032em 0.016em #ec178f,
+    -0.019em -0.012em #00adc7;
+  letter-spacing: -0.055em;
+}
+[data-world="neon"] .visual:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    #0c002020 0px 1px,
+    transparent 1px 4px
+  );
+}
+[data-world="neon"] small:before {
+  content: "//";
+  color: #ff67ab;
+}
+[data-world="coast"] {
+  --paper: #200d24;
+  --scene: url(/worlds/coast.webp);
+  --accent: #ffb797;
+  --muted: #f4ced5;
+}
+[data-world="coast"] h1 {
+  font-weight: 850;
+  transform: skewX(-9deg);
+  background: linear-gradient(#fff5b2, #ff9b73 48%, #ff6ab4 60%, #dda9ff);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(5px 6px #442442);
+  padding: 0.08em 0.15em 0.08em 0.05em;
+}
+[data-world="coast"] :is(h2, h3) {
+  font-family: Georgia;
+  font-style: italic;
+}
+[data-world="coast"] .cover {
+  border: 10px solid #ffeed8;
+}
+[data-world="arcane"] {
+  --paper: #0c121e;
+  --scene: url(/worlds/arcane.webp);
+  --accent: #ffd992;
+  --muted: #d2cabb;
+}
+[data-world="arcane"] small:before {
+  content: "✦";
+}
+@media (max-width: 1200px) {
+  header {
+    gap: 16px;
+  }
+  #links {
+    gap: 18px;
+  }
+  .switcher b {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .worlds {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(5, minmax(120px, 1fr));
+  }
+  .worlds button p {
+    font-size: 13px;
+  }
+  .selector[open] {
+    display: block;
+  }
+  .choose {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 680px) {
+  header {
+    gap: 8px;
+  }
+  .worlds {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(9, minmax(90px, 12svh));
+    padding-bottom: 24px;
+  }
+  .worlds button {
+    align-items: center;
+    justify-content: start;
+    flex-direction: row;
+  }
+  .worlds button b {
+    font-size: 19px;
+  }
+  .worlds button p {
+    font-size: 12px;
+  }
+  .worlds button:before {
+    background: linear-gradient(
+      90deg,
+      #020513ef 20%,
+      #03040a88 67%,
+      transparent
+    );
+  }
+  .selector[open] {
+    overflow: auto;
+  }
+  .chapters {
+    gap: 0;
+  }
+  .skip-scene {
+    font-size: 13px;
+  }
+  .ready .stage h2 {
+    font-size: clamp(23px, 6.25vw, 36px);
+    line-height: 1.17;
+  }
+  .ready .stage article {
+    margin-bottom: 15svh;
+  }
+  [data-world="neon"] h1 {
+    font-size: 17vw;
+  }
+  [data-world="neon"] h2 {
+    font-size: 10vw;
+  }
+  [data-world="neon"] .study h1 {
+    font-size: 13vw;
+  }
+  [data-world="arcane"] .cta {
+    gap: 4px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .ready .stage article {
+    width: 78%;
+    margin: 0 0 8vh;
+  }
+  .ready .stage h2 {
+    font-size: clamp(20px, 5.9vh, 30px);
+  }
+  .ready .stage small {
+    font-size: 10px;
+  }
+  .intro {
+    min-height: 630px;
+  }
+}
+@keyframes travel {
+  from {
+    transform: translateY(44px) rotateX(16deg);
+    clip-path: inset(0 0 95% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-18px);
+  }
+}
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes punch {
+  from {
+    opacity: 0;
+    scale: 0.91;
+    translate: 0 30px;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-18px);
+  }
+}
+@keyframes shutter {
+  from {
+    clip-path: inset(50% 0);
+  }
+  to {
+    clip-path: inset(-18px);
+  }
+}
+@keyframes leaf {
+  from {
+    clip-path: ellipse(8% 90% at 0% 100%);
+  }
+  to {
+    clip-path: ellipse(150% 150% at 0% 100%);
+  }
+}
+@keyframes aperture {
+  from {
+    clip-path: circle(10%);
+  }
+  to {
+    clip-path: circle(75%);
+  }
+}
+@keyframes tilt {
+  from {
+    transform: perspective(900px) rotateY(-18deg) rotateZ(-5deg) translateY(10%);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(12%) scale(1.18);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-title h2,
+    .outro h2 {
+      animation: travel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 96%;
+      transform-origin: left bottom;
+    }
+    .intro-copy {
+      animation: enter linear reverse both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+    .intro .landscape {
+      animation:
+        fly 1.2s var(--ease) backwards,
+        drift linear both;
+      animation-timeline: auto, view();
+      animation-range:
+        normal,
+        exit 0% exit 100%;
+    }
+  }
+}
+/* Restoring a window should return its contents immediately. */
